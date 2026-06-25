@@ -1,0 +1,25 @@
+# The sshd_config for Colab kernel containers.
+#
+# Ephemeral containers — host keys regenerated at every start
+# (see run.sh:start_sshd).
+
+Port 2222
+ListenAddress 127.0.0.1
+
+# Container is single-tenant sandbox; sshd binds loopback only.
+PermitRootLogin yes
+PubkeyAuthentication yes
+PasswordAuthentication yes
+ChallengeResponseAuthentication no
+UsePAM yes
+
+X11Forwarding yes
+PrintMotd no
+
+AcceptEnv LANG LC_*
+Subsystem sftp /usr/lib/openssh/sftp-server
+
+MaxStartups 1
+
+HostKey /etc/ssh/ssh_host_ed25519_key
+HostKey /etc/ssh/ssh_host_rsa_key
